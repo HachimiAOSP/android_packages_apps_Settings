@@ -22,4 +22,11 @@
     <!-- Status bar icon manager -->
     <string name="status_bar_icon_manager_title">Icon manager</string>
     <string name="status_bar_icon_manager_summary">Choose which icons appear in the status bar</string>
+
+    <!-- Network traffic monitor -->
+    <string name="network_traffic_settings_title">Network traffic monitor</string>
+    <string name="network_traffic_mode_title">Display mode</string>
+    <string name="network_traffic_autohide_title">Auto-hide</string>
+    <string name="network_traffic_autohide_summary">Hide the traffic monitor when there is no activity</string>
+    <string name="network_traffic_units_title">Traffic measurement units</string>
 </resources>

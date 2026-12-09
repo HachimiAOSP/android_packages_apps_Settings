@@ -21,4 +21,11 @@
     <!-- Status bar icon manager -->
     <string name="status_bar_icon_manager_title">图标管理</string>
     <string name="status_bar_icon_manager_summary">控制状态栏中显示的图标和时钟秒数</string>
+
+    <!-- Network traffic monitor -->
+    <string name="network_traffic_settings_title">实时网速</string>
+    <string name="network_traffic_mode_title">显示模式</string>
+    <string name="network_traffic_autohide_title">空闲时自动隐藏</string>
+    <string name="network_traffic_autohide_summary">无网络活动时隐藏状态栏网速显示</string>
+    <string name="network_traffic_units_title">网速单位</string>
 </resources>
