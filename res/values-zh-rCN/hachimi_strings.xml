@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     Copyright (C) 2026 The HachimiAOSP Project
+     SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <!-- Locale Picker -->
+    <string name="clear_search_query_description">清除查询</string>
+    <string name="language_picker_page">语言选择页面</string>
+    <string name="search_region">搜索地区</string>
+    <string name="search_region_page">地区搜索页面</string>
+</resources>
