@@ -28,4 +28,7 @@
     <string name="network_traffic_autohide_title">空闲时自动隐藏</string>
     <string name="network_traffic_autohide_summary">无网络活动时隐藏状态栏网速显示</string>
     <string name="network_traffic_units_title">网速单位</string>
+
+    <!-- Expressive Wi-Fi QR -->
+    <string name="wifi_qr_code_animation_control">暂停动画</string>
 </resources>

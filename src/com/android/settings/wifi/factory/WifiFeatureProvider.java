@@ -31,6 +31,7 @@ import com.android.settings.network.tether.TetheringRepository;
 import com.android.settings.print.PrintRepository;
 import com.android.settings.wifi.WifiDataUsageRepository;
 import com.android.settings.wifi.details.WifiNetworkDetailsViewModel;
+import com.android.settings.wifi.dpp.ExpressiveWifiDppQrCodeGeneratorFragment;
 import com.android.settings.wifi.dpp.WifiDppQrCodeGeneratorFragment;
 import com.android.settings.wifi.repository.DataUsageRepository;
 import com.android.settings.wifi.repository.SavedNetworkRepository;
@@ -229,7 +230,7 @@ public class WifiFeatureProvider {
      * Gets an instance of WifiDppQrCodeGeneratorFragment
      */
     public WifiDppQrCodeGeneratorFragment getWifiDppQrCodeGeneratorFragment() {
-        WifiDppQrCodeGeneratorFragment fragment = new WifiDppQrCodeGeneratorFragment();
+        WifiDppQrCodeGeneratorFragment fragment = new ExpressiveWifiDppQrCodeGeneratorFragment();
         verboseLog(TAG, "getWifiDppQrCodeGeneratorFragment():" + fragment);
         return fragment;
     }
