@@ -13,4 +13,9 @@
     <!-- Gesture navigation hint -->
     <string name="navigation_bar_hint_title">Navigation hint</string>
     <string name="navigation_bar_hint_summary">Show gesture navigation bar hint at the bottom of the screen</string>
+
+    <!-- Pure black dark theme -->
+    <string name="pure_black_theme_title">Pure black</string>
+    <string name="pure_black_theme_summary">Use pure black background in dark theme</string>
+    <string name="pure_black_theme_purpose" translatable="false">Whether pure black background is enabled for dark theme</string>
 </resources>
