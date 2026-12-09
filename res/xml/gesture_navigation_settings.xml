@@ -46,6 +46,13 @@
             settings:controller="com.android.settings.gestures.GestureNavigationSettingsAssistController"
         />
 
+        <SwitchPreferenceCompat
+            android:key="navigation_bar_hint"
+            android:title="@string/navigation_bar_hint_title"
+            android:summary="@string/navigation_bar_hint_summary"
+            android:defaultValue="true"
+            android:persistent="false" />
+
     </PreferenceCategory>
 
     <PreferenceCategory

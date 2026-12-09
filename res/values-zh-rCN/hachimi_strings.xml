@@ -9,4 +9,8 @@
     <string name="language_picker_page">语言选择页面</string>
     <string name="search_region">搜索地区</string>
     <string name="search_region_page">地区搜索页面</string>
+
+    <!-- Gesture navigation hint -->
+    <string name="navigation_bar_hint_title">导航提示条</string>
+    <string name="navigation_bar_hint_summary">在屏幕底部显示手势导航小白条</string>
 </resources>

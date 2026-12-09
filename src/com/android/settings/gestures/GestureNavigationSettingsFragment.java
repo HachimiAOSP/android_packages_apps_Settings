@@ -26,6 +26,8 @@ import android.provider.Settings;
 import android.view.Display;
 import android.view.WindowManager;
 
+import androidx.preference.TwoStatePreference;
+
 import com.android.settings.R;
 import com.android.settings.dashboard.DashboardFragment;
 import com.android.settings.search.BaseSearchIndexProvider;
@@ -53,6 +55,7 @@ public class GestureNavigationSettingsFragment extends DashboardFragment {
     private static final String LEFT_EDGE_SEEKBAR_KEY = "gesture_left_back_sensitivity";
     private static final String RIGHT_EDGE_SEEKBAR_KEY = "gesture_right_back_sensitivity";
     private static final String GESTURE_TUTORIAL_KEY = "assistant_gesture_navigation_tutorial";
+    private static final String NAVIGATION_BAR_HINT_KEY = "navigation_bar_hint";
     final Intent mLaunchTutorialIntent =  new Intent(ACTION_GESTURE_SANDBOX)
             .setFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
             .putExtra("use_tutorial_menu", true);
@@ -88,6 +91,7 @@ public class GestureNavigationSettingsFragment extends DashboardFragment {
         initSliderPreference(LEFT_EDGE_SEEKBAR_KEY);
         initSliderPreference(RIGHT_EDGE_SEEKBAR_KEY);
         initTutorialButton();
+        initNavigationBarHintPreference();
     }
 
     @Override
@@ -137,6 +141,24 @@ public class GestureNavigationSettingsFragment extends DashboardFragment {
         }
         pref.setOnClickListener(preference -> {
             startActivity(mLaunchTutorialIntent);
+        });
+    }
+
+    private void initNavigationBarHintPreference() {
+        final TwoStatePreference pref =
+                getPreferenceScreen().findPreference(NAVIGATION_BAR_HINT_KEY);
+        if (pref == null || getContext() == null) {
+            return;
+        }
+        boolean enabled = Settings.Secure.getInt(
+                getContext().getContentResolver(), NAVIGATION_BAR_HINT_KEY, 1) != 0;
+        pref.setChecked(enabled);
+        pref.setOnPreferenceChangeListener((preference, newValue) -> {
+            Settings.Secure.putInt(
+                    getContext().getContentResolver(),
+                    NAVIGATION_BAR_HINT_KEY,
+                    (boolean) newValue ? 1 : 0);
+            return true;
         });
     }
 

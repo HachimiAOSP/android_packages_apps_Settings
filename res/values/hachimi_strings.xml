@@ -9,4 +9,8 @@
     <string name="language_picker_page">Language picker page</string>
     <string name="search_region">Search regions</string>
     <string name="search_region_page">Search region page</string>
+
+    <!-- Gesture navigation hint -->
+    <string name="navigation_bar_hint_title">Navigation hint</string>
+    <string name="navigation_bar_hint_summary">Show gesture navigation bar hint at the bottom of the screen</string>
 </resources>
