@@ -18,4 +18,8 @@
     <string name="pure_black_theme_title">Pure black</string>
     <string name="pure_black_theme_summary">Use pure black background in dark theme</string>
     <string name="pure_black_theme_purpose" translatable="false">Whether pure black background is enabled for dark theme</string>
+
+    <!-- Status bar icon manager -->
+    <string name="status_bar_icon_manager_title">Icon manager</string>
+    <string name="status_bar_icon_manager_summary">Choose which icons appear in the status bar</string>
 </resources>
