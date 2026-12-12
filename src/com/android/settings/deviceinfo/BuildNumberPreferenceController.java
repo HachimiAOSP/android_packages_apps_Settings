@@ -37,6 +37,7 @@ import android.util.Log;
 import android.widget.Toast;
 
 import androidx.annotation.VisibleForTesting;
+import androidx.fragment.app.Fragment;
 import androidx.preference.Preference;
 
 import com.android.internal.logging.nano.MetricsProto.MetricsEvent;
@@ -44,7 +45,6 @@ import com.android.settings.R;
 import com.android.settings.Utils;
 import com.android.settings.biometrics.IdentityCheckBiometricErrorDialog;
 import com.android.settings.core.BasePreferenceController;
-import com.android.settings.core.InstrumentedPreferenceFragment;
 import com.android.settings.flags.Flags;
 import com.android.settings.overlay.FeatureFactory;
 import com.android.settings.password.ChooseLockSettingsHelper;
@@ -53,6 +53,7 @@ import com.android.settings.supervision.ConfirmSupervisionCredentialsActivity;
 import com.android.settings.supervision.SupervisionBypassUtils;
 import com.android.settingslib.RestrictedLockUtils;
 import com.android.settingslib.RestrictedLockUtilsInternal;
+import com.android.settingslib.core.instrumentation.Instrumentable;
 import com.android.settingslib.core.instrumentation.MetricsFeatureProvider;
 import com.android.settingslib.core.lifecycle.LifecycleObserver;
 import com.android.settingslib.core.lifecycle.events.OnStart;
@@ -72,7 +73,8 @@ public class BuildNumberPreferenceController extends BasePreferenceController im
     private static final String TAG = "BuildNumberPrefCtrl";
 
     private Activity mActivity;
-    private InstrumentedPreferenceFragment mFragment;
+    private Fragment mFragment;
+    private int mMetricsCategory;
     private final UserManager mUm;
     private final MetricsFeatureProvider mMetricsFeatureProvider;
 
@@ -88,7 +90,8 @@ public class BuildNumberPreferenceController extends BasePreferenceController im
         mMetricsFeatureProvider = FeatureFactory.getFeatureFactory().getMetricsFeatureProvider();
     }
 
-    public void setHost(InstrumentedPreferenceFragment fragment) {
+    public <T extends Fragment & Instrumentable> void setHost(T fragment) {
+        mMetricsCategory = fragment.getMetricsCategory();
         mFragment = fragment;
         mActivity = fragment.getActivity();
     }
@@ -128,6 +131,11 @@ public class BuildNumberPreferenceController extends BasePreferenceController im
         if (!TextUtils.equals(preference.getKey(), getPreferenceKey())) {
             return false;
         }
+        return onBuildNumberClick();
+    }
+
+    /** Shared entry point for preference and Compose hosts. */
+    public boolean onBuildNumberClick() {
         if (isUserAMonkey()) {
             return false;
         }
@@ -251,7 +259,7 @@ public class BuildNumberPreferenceController extends BasePreferenceController im
                 mMetricsFeatureProvider.action(
                         mMetricsFeatureProvider.getAttribution(mActivity),
                         MetricsEvent.FIELD_SETTINGS_BUILD_NUMBER_DEVELOPER_MODE_ENABLED,
-                        mFragment.getMetricsCategory(),
+                        mMetricsCategory,
                         null,
                         mProcessingLastDevHit ? 0 : 1);
             } else if (mDevHitCountdown > 0
@@ -269,7 +277,7 @@ public class BuildNumberPreferenceController extends BasePreferenceController im
             mMetricsFeatureProvider.action(
                     mMetricsFeatureProvider.getAttribution(mActivity),
                     MetricsEvent.FIELD_SETTINGS_BUILD_NUMBER_DEVELOPER_MODE_ENABLED,
-                    mFragment.getMetricsCategory(),
+                    mMetricsCategory,
                     null,
                     0);
         } else if (mDevHitCountdown < 0) {
@@ -282,7 +290,7 @@ public class BuildNumberPreferenceController extends BasePreferenceController im
             mMetricsFeatureProvider.action(
                     mMetricsFeatureProvider.getAttribution(mActivity),
                     MetricsEvent.FIELD_SETTINGS_BUILD_NUMBER_DEVELOPER_MODE_ENABLED,
-                    mFragment.getMetricsCategory(),
+                    mMetricsCategory,
                     null,
                     1);
         }

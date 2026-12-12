@@ -32,4 +32,20 @@
 
     <!-- Expressive Wi-Fi QR -->
     <string name="wifi_qr_code_animation_control">pause the animation</string>
+
+    <!-- About device -->
+    <string name="about_android_brand" translatable="false">Android</string>
+    <string name="about_processor_title">Processor</string>
+    <string name="about_memory_title">Memory</string>
+    <string name="about_battery_title">Battery</string>
+    <string name="about_hachimi_version_title">Hachimi version</string>
+    <string name="about_more_device_info_title">More device info</string>
+    <string name="about_storage_summary_format">%1$s (%2$s used)</string>
+    <string name="about_battery_capacity_format">%1$d mAh</string>
+    <string name="about_hachimi_build_date">Build date</string>
+    <string name="about_hachimi_maintainer">Maintainer</string>
+    <string name="about_hachimi_build_display">Build</string>
+    <string name="about_copied_to_clipboard">%1$s copied to clipboard</string>
+    <string name="config_about_processor_override" translatable="false"></string>
+    <string name="config_about_ram_type_override" translatable="false"></string>
 </resources>

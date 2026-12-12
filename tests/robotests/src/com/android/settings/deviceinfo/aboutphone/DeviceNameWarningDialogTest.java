@@ -34,7 +34,7 @@ public class DeviceNameWarningDialogTest {
         final FragmentController<DeviceNameWarningDialog> fragmentController =
                 FragmentController.of(new DeviceNameWarningDialog());
         final DeviceNameWarningDialog fragment = spy(fragmentController.get());
-        final MyDeviceInfoFragment deviceInfoFragment = mock(MyDeviceInfoFragment.class);
+        final MoreDeviceInfoFragment deviceInfoFragment = mock(MoreDeviceInfoFragment.class);
         fragment.setTargetFragment(deviceInfoFragment, 0);
         fragmentController.create().start().resume();
         fragment.onClick(null, DialogInterface.BUTTON_POSITIVE);
@@ -47,7 +47,7 @@ public class DeviceNameWarningDialogTest {
         final FragmentController<DeviceNameWarningDialog> fragmentController =
                 FragmentController.of(new DeviceNameWarningDialog());
         final DeviceNameWarningDialog fragment = spy(fragmentController.get());
-        final MyDeviceInfoFragment deviceInfoFragment = mock(MyDeviceInfoFragment.class);
+        final MoreDeviceInfoFragment deviceInfoFragment = mock(MoreDeviceInfoFragment.class);
         fragment.setTargetFragment(deviceInfoFragment, 0);
         fragmentController.create().start().resume();
         fragment.onClick(null, DialogInterface.BUTTON_NEGATIVE);

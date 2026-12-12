@@ -112,4 +112,4 @@ open class MyDeviceInfoScreen :
         internal const val DEVICE_DETAIL_CATEGORY = "device_detail_category"
     }
 }
-// LINT.ThenChange(MyDeviceInfoFragment.java, MyDeviceInfoApiFirstScreen.kt)
+// LINT.ThenChange(MyDeviceInfoFragment.kt, MyDeviceInfoApiFirstScreen.kt)

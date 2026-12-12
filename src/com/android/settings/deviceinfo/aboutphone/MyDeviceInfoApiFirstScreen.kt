@@ -265,7 +265,7 @@ class MyDeviceInfoApiFirstScreen :
         const val BLUETOOTH_ADDRESS_KEY = "prf_bt_address"
     }
 }
-// LINT.ThenChange(MyDeviceInfoFragment.java,
+// LINT.ThenChange(MyDeviceInfoFragment.kt,
 //                 MyDeviceInfoScreen.kt,
 //                 ../DeviceNamePreferenceController.java,
 //                 ../BuildNumberPreferenceController.java,

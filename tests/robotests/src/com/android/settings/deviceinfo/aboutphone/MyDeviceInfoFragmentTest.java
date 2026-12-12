@@ -45,11 +45,11 @@ public class MyDeviceInfoFragmentTest {
     public void onCreate_fromSearch_shouldExpandAllPreferences() {
         final Bundle args = new Bundle();
         args.putString(EXTRA_FRAGMENT_ARG_KEY, "search_key");
-        mMyDeviceInfoFragment = FragmentController.of(new MyDeviceInfoFragment(), args)
+        MoreDeviceInfoFragment details = FragmentController.of(new MoreDeviceInfoFragment(), args)
                 .create()
                 .get();
 
-        assertThat(mMyDeviceInfoFragment.getPreferenceScreen().getInitialExpandedChildrenCount())
+        assertThat(details.getPreferenceScreen().getInitialExpandedChildrenCount())
                 .isEqualTo(Integer.MAX_VALUE);
     }
 
@@ -62,7 +62,7 @@ public class MyDeviceInfoFragmentTest {
         final BuildNumberPreferenceController controller =
             mock(BuildNumberPreferenceController.class);
         ReflectionHelpers.setField(
-                mMyDeviceInfoFragment, "mBuildNumberPreferenceController", controller);
+                mMyDeviceInfoFragment, "buildNumberController", controller);
 
         final int requestCode = 1;
         final int resultCode = 2;
