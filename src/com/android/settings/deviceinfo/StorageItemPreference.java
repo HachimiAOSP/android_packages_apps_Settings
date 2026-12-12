@@ -27,7 +27,9 @@ import androidx.preference.Preference;
 import androidx.preference.PreferenceViewHolder;
 
 import com.android.settings.R;
+import com.android.settings.deviceinfo.storage.StorageCategoryColors;
 import com.android.settings.deviceinfo.storage.StorageUtils;
+import com.google.android.material.progressindicator.LinearProgressIndicator;
 
 public class StorageItemPreference extends Preference {
     public int userHandle;
@@ -102,6 +104,10 @@ public class StorageItemPreference extends Preference {
     @Override
     public void onBindViewHolder(PreferenceViewHolder view) {
         mProgressBar = (ProgressBar) view.findViewById(android.R.id.progress);
+        if (mProgressBar instanceof LinearProgressIndicator) {
+            ((LinearProgressIndicator) mProgressBar).setIndicatorColor(
+                    StorageCategoryColors.colorForPreferenceKey(getKey()));
+        }
         updateProgressBar();
         super.onBindViewHolder(view);
     }
