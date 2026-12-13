@@ -25,6 +25,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.absoluteOffset
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
@@ -98,6 +99,12 @@ private val BentoGap = 10.dp
 private val SegmentedGap = 4.dp
 private val GroupGap = 12.dp
 private val WideBreakpoint = 560.dp
+
+@Composable
+private fun aboutCardColor(): Color {
+    val colors = MaterialTheme.colorScheme
+    return if (isSystemInDarkTheme()) colors.surfaceContainerHigh else colors.surfaceBright
+}
 
 @Composable
 fun AboutDeviceScreen(
@@ -326,8 +333,7 @@ private fun AboutHeroRow(
     onEditDeviceName: () -> Unit,
 ) {
     val heroHeight = if (isWide) 150.dp else 151.dp
-    val wallpaperWeight = if (isWide) 0.696f else 0.565f
-    val infoWeight = 1f - wallpaperWeight
+    val wallpaperFraction = if (isWide) 0.696f else 0.565f
 
     Row(
         modifier = Modifier
@@ -338,15 +344,15 @@ private fun AboutHeroRow(
         BlurredWallpaperCard(
             wallpaper = wallpaper,
             catHeight = if (isWide) 40.dp else 35.dp,
-            catOffsetX = if (isWide) 0.dp else (-24).dp,
+            catOffsetX = if (isWide) (-160).dp else 0.dp,
             modifier = Modifier
-                .weight(wallpaperWeight)
+                .fillMaxWidth(wallpaperFraction)
                 .fillMaxHeight(),
         )
 
         Column(
             modifier = Modifier
-                .weight(infoWeight)
+                .weight(1f)
                 .fillMaxHeight(),
             verticalArrangement = Arrangement.spacedBy(HeroInfoGap),
         ) {
@@ -380,14 +386,17 @@ private fun BlurredWallpaperCard(
 
     Surface(
         shape = cardShape,
-        color = MaterialTheme.colorScheme.surfaceBright,
+        color = aboutCardColor(),
         modifier = modifier,
     ) {
-        Box(
+        BoxWithConstraints(
             modifier = Modifier
                 .fillMaxSize()
                 .clip(cardShape),
         ) {
+            // Keep the cat clear of the rounded corner in narrow split-screen panes.
+            val maxShift = ((maxWidth - catHeight * CAT_LOGO_ASPECT_RATIO) / 2 - OuterCornerRadius)
+                .coerceAtLeast(0.dp)
             if (wallpaper != null) {
                 Image(
                     bitmap = wallpaper,
@@ -400,7 +409,7 @@ private fun BlurredWallpaperCard(
                             scaleY = 1.14f
                         }
                         .blur(
-                            radius = 10.dp,
+                            radius = 11.dp,
                             edgeTreatment = BlurredEdgeTreatment.Rectangle,
                         ),
                 )
@@ -419,15 +428,11 @@ private fun BlurredWallpaperCard(
                 )
             }
 
-            val scrimColor = if (isSystemInDarkTheme()) {
-                Color.Black.copy(alpha = 0.24f)
-            } else {
-                Color.White.copy(alpha = 0.22f)
-            }
+            val scrimColor = if (isSystemInDarkTheme()) Color.Black else Color.White
             Box(
                 modifier = Modifier
                     .fillMaxSize()
-                    .background(scrimColor),
+                    .background(scrimColor.copy(alpha = 0.24f)),
             )
 
             Image(
@@ -437,7 +442,7 @@ private fun BlurredWallpaperCard(
                 filterQuality = FilterQuality.None,
                 modifier = Modifier
                     .align(Alignment.BottomCenter)
-                    .offset(x = catOffsetX)
+                    .absoluteOffset(x = catOffsetX.coerceAtLeast(-maxShift))
                     .height(catHeight)
                     .aspectRatio(CAT_LOGO_ASPECT_RATIO),
             )
@@ -454,7 +459,7 @@ private fun HeroAndroidCard(
     val cardShape = remember { RoundedCornerShape(OuterCornerRadius) }
     Surface(
         shape = cardShape,
-        color = MaterialTheme.colorScheme.surfaceBright,
+        color = aboutCardColor(),
         modifier = modifier
             .clip(cardShape)
             .clickable(onClick = onClick),
@@ -511,7 +516,7 @@ private fun HeroDeviceNameCard(
     val cardShape = remember { RoundedCornerShape(DeviceNameCornerRadius) }
     Surface(
         shape = cardShape,
-        color = MaterialTheme.colorScheme.surfaceBright,
+        color = aboutCardColor(),
         modifier = modifier
             .clip(cardShape)
             .clickable(enabled = enabled, onClick = onClick),
@@ -585,7 +590,7 @@ private fun HardwareBentoSection(
                 modifier = Modifier
                     .weight(1f)
                     .fillMaxHeight()
-                    .heightIn(min = 90.dp),
+                    .heightIn(min = 88.dp),
             )
 
             TonalSpecBentoCard(
@@ -600,7 +605,7 @@ private fun HardwareBentoSection(
                 modifier = Modifier
                     .weight(1f)
                     .fillMaxHeight()
-                    .heightIn(min = 90.dp),
+                    .heightIn(min = 88.dp),
             )
         }
 
@@ -609,7 +614,7 @@ private fun HardwareBentoSection(
                 modifier = Modifier
                     .fillMaxWidth()
                     .height(IntrinsicSize.Min)
-                    .heightIn(min = 112.dp),
+                    .heightIn(min = 110.dp),
                 horizontalArrangement = Arrangement.spacedBy(BentoGap),
             ) {
                 StorageBentoCard(
@@ -648,14 +653,14 @@ private fun HardwareBentoSection(
                 onClick = onOpenStorage,
                 modifier = Modifier
                     .fillMaxWidth()
-                    .heightIn(min = 104.dp),
+                    .heightIn(min = 106.dp),
             )
 
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
                     .height(IntrinsicSize.Min)
-                    .heightIn(min = 92.dp),
+                    .heightIn(min = 78.dp),
                 horizontalArrangement = Arrangement.spacedBy(BentoGap),
             ) {
                 KernelBentoCard(
@@ -792,7 +797,7 @@ private fun StorageBentoCard(
 
     Surface(
         shape = cardShape,
-        color = MaterialTheme.colorScheme.surfaceBright,
+        color = aboutCardColor(),
         modifier = modifier
             .clip(cardShape)
             .clickable(onClick = onClick),
@@ -896,7 +901,7 @@ private fun KernelBentoCard(
 
     Surface(
         shape = cardShape,
-        color = MaterialTheme.colorScheme.surfaceBright,
+        color = aboutCardColor(),
         modifier = modifier
             .clip(cardShape)
             .clickable(onClick = onClick),
@@ -962,7 +967,7 @@ private fun BatteryBentoCard(
 
     Surface(
         shape = cardShape,
-        color = MaterialTheme.colorScheme.surfaceBright,
+        color = aboutCardColor(),
         modifier = modifier
             .clip(cardShape)
             .clickable(onClick = onClick),
@@ -1148,7 +1153,7 @@ private fun BottomInfoSegmentedList(
     ) {
         Surface(
             shape = topShape,
-            color = MaterialTheme.colorScheme.surfaceBright,
+            color = aboutCardColor(),
             modifier = Modifier
                 .fillMaxWidth()
                 .clip(topShape)
@@ -1190,7 +1195,7 @@ private fun BottomInfoSegmentedList(
 
         Surface(
             shape = midShape,
-            color = MaterialTheme.colorScheme.surfaceBright,
+            color = aboutCardColor(),
             modifier = Modifier
                 .fillMaxWidth()
                 .clip(midShape)
@@ -1240,7 +1245,7 @@ private fun BottomInfoSegmentedList(
 
         Surface(
             shape = bottomShape,
-            color = MaterialTheme.colorScheme.surfaceBright,
+            color = aboutCardColor(),
             modifier = Modifier
                 .fillMaxWidth()
                 .clip(bottomShape)
