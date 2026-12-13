@@ -89,7 +89,7 @@ public class BatteryPercentagePreferenceController extends BasePreferenceControl
             } else {
                 restrictedPref.setDisabledByAdmin((EnforcingAdmin) null);
                 restrictedPref.setSummary(
-                        com.android.settings.R.string.battery_percentage_summary_status_bar);
+                        com.android.settings.R.string.battery_percentage_description);
             }
         }
     }
