@@ -581,7 +581,7 @@ private fun HardwareBentoSection(
                 containerColor = MaterialTheme.colorScheme.secondaryContainer,
                 contentColor = MaterialTheme.colorScheme.onSecondaryContainer,
                 valueFontSize = 15.5f,
-                onClick = onCopyProcessor,
+                onLongClick = onCopyProcessor,
                 modifier = Modifier
                     .weight(1f)
                     .fillMaxHeight()
@@ -596,7 +596,7 @@ private fun HardwareBentoSection(
                 containerColor = MaterialTheme.colorScheme.tertiaryContainer,
                 contentColor = MaterialTheme.colorScheme.onTertiaryContainer,
                 valueFontSize = 19f,
-                onClick = onCopyMemory,
+                onLongClick = onCopyMemory,
                 modifier = Modifier
                     .weight(1f)
                     .fillMaxHeight()
@@ -677,6 +677,7 @@ private fun HardwareBentoSection(
     }
 }
 
+@OptIn(ExperimentalFoundationApi::class)
 @Composable
 private fun TonalSpecBentoCard(
     label: String,
@@ -686,7 +687,7 @@ private fun TonalSpecBentoCard(
     containerColor: Color,
     contentColor: Color,
     valueFontSize: Float,
-    onClick: () -> Unit,
+    onLongClick: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val cardShape = remember { RoundedCornerShape(OuterCornerRadius) }
@@ -703,7 +704,11 @@ private fun TonalSpecBentoCard(
         contentColor = contentColor,
         modifier = modifier
             .clip(cardShape)
-            .clickable(onClick = onClick),
+            .combinedClickable(
+                onClick = {},
+                onLongClickLabel = stringResource(android.R.string.copy),
+                onLongClick = onLongClick,
+            ),
     ) {
         Box(modifier = Modifier.fillMaxSize()) {
             Icon(
