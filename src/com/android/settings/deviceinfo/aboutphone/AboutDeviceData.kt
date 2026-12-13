@@ -29,6 +29,12 @@ import com.android.settings.deviceinfo.storage.StorageCacheHelper
 import com.android.settingslib.DeviceInfoUtils
 import java.io.BufferedReader
 import java.io.FileReader
+import java.time.Instant
+import java.time.LocalDate
+import java.time.ZoneOffset
+import java.time.format.DateTimeFormatter
+import java.time.format.DateTimeParseException
+import java.time.format.FormatStyle
 import kotlin.math.max
 import kotlin.math.roundToInt
 
@@ -102,13 +108,27 @@ object AboutDeviceRepository {
             kernelFull = kernelFull,
             hachimiVersion = SystemProperties.get("ro.hachimi.version", "17.2")
                 .ifBlank { "17.2" },
-            hachimiBuildDate = SystemProperties.get("ro.hachimi.build_date", "")
-                .ifBlank { context.getString(R.string.device_info_default) },
+            hachimiBuildDate = resolveBuildDate(context),
             hachimiMaintainer = SystemProperties.get("ro.hachimi.maintainer", "")
                 .ifBlank { context.getString(R.string.device_info_default) },
             buildDisplay = Build.DISPLAY,
             storage = loadCachedStorage(context),
         )
+    }
+
+    private fun resolveBuildDate(context: Context): String {
+        val date = try {
+            LocalDate.parse(
+                SystemProperties.get("ro.hachimi.build_date"),
+                DateTimeFormatter.BASIC_ISO_DATE,
+            )
+        } catch (_: DateTimeParseException) {
+            if (Build.TIME <= 0) return context.getString(R.string.device_info_default)
+            Instant.ofEpochMilli(Build.TIME).atZone(ZoneOffset.UTC).toLocalDate()
+        }
+        return DateTimeFormatter.ofLocalizedDate(FormatStyle.MEDIUM)
+            .withLocale(context.resources.configuration.locales[0])
+            .format(date)
     }
 
     fun resolveDeviceName(context: Context): String {
